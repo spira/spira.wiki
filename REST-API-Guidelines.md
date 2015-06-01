@@ -152,13 +152,13 @@ The following claims will be implemented
 | Claim | Required | Notes                                                                                                                     |
 |-------|----------|---------------------------------------------------------------------------------------------------------------------------|
 | iss   | Yes      | The issuing server hostname                                                                                               |
-| aud   | Yes      | The intended audience, in this case the iqs.io users. This could in future be an app name for mobile etc                  |
+| aud   | Yes      | The intended audience, in this case the spira.io users. This could in future be an app name for mobile etc                |
 | sub   | Yes      | The user's id                                                                                                             |
 | nbf   | No       | "Not Before" When the token can be used. Could be relevant for gift certificate redemption? ISO8601 Formatted             |
 | iat   | Yes      | Issued at. When the token was issued.ISO8601 Formatted                                                                    |
 | exp   | Yes      |  Expiry time of the claim. ISO8601 Formatted                                                                              |
 | jti   | Yes      | 'JWT ID'. Randomly generated to make sure requested tokens have a unique signature, even if generated in the same second. |
-| #user | [x]      | Representation of the user object                                                                                         |
+| #user | Yes      | Representation of the user object                                                                                         |
 
 #### Example JWT payload value
 ```json
@@ -171,10 +171,10 @@ The following claims will be implemented
     "exp": "2015-05-07T09:07:01Z",
     "jti": "y2gwdiy5oq9nqaor",
     "#user": {
-        "_self": "http://api.iqs.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814",
+        "_self": "http://api.spira.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814",
         "userId": "8f51baf7-3835-44a8-9460-cb9ef41a5814",
         "#userProfile": {
-            "_self": "http://api.iqs.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814/user-profile",
+            "_self": "http://api.spira.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814/user-profile",
             "firstName": "Joe",
             "lastName": "Bloggs"
         }
