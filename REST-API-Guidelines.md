@@ -184,3 +184,39 @@ All nested entities should be placed inside the parent entity, with the key bein
 
 ### Typecasting
 The following typecasting should be applied to all values
+<table>
+    <thead>
+    <tr>
+        <th>
+            <div>Type</div>
+        </th>
+        <th>
+            <div>Cast</div>
+        </th>
+        <th>
+            <div>Note</div>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>Number (INT, FLOAT, DECIMAL)</td>
+        <td>Number</td>
+        <td>Make sure that no number gets passed in JSON as a string</td>
+    </tr>
+    <tr>
+        <td>Date</td>
+        <td><a href="http://en.wikipedia.org/wiki/ISO_8601">ISO8601</a></td>
+        <td>This can either be in Zulu time eg 2015-05-07T07:05:34Z or with timezone
+            offset eg 2015-05-03T15:38:45+10:00
+        </td>
+    </tr>
+    <tr>
+        <td>UUID</td>
+        <td>String</td>
+        <td>UUIDs are stored in the database as a binary value. They should be cast to
+            36 character string with hyphen separators
+        </td>
+    </tr>
+    </tbody>
+</table>
