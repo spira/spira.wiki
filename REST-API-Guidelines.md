@@ -158,7 +158,7 @@ For creation/updating of entities, the actual entity endpoint should always be u
 All nested entities should be placed inside the parent entity, with the key being prefixed by a hash (#). This ensures there is no possible namespace collision between entity property name and entity relationship. If the relationship is belongsTo, the foreign key should be included alongside the nested entity key. See example below (response to above request example)
 
 #### Nested entity example JSON structure
-```
+```json
 {
     "_self": "http://api.spira.io/recipes/e520f441-b436-4227-893c-4e30e075ecb5",
     "recipeId": "e520f441-b436-4227-893c-4e30e075ecb5",
@@ -224,93 +224,39 @@ The following typecasting should be applied to all values
 ## Auth
 Authentication for private routes on the API use a JSON Web Token (JWT). See [Atlassian's documentation](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html) for a good explanation of how JWT is implemented. The only difference in implementation is that we will use the RS256 algorithm, as it gives the consumer more flexibility to authenticate the key with symmetric keys (this is more relevant to a mobile app, but implementation difference is trivial, so it might as well be done).
 The following claims will be implemented
-<table>
-    <thead>
-    <tr>
-        <th>
-            <div>Claim</div>
-        </th>
-        <th>
-            <div>Example Value</div>
-        </th>
-        <th>
-            <div>Required</div>
-        </th>
-        <th>
-            <div>Notes</div>
-        </th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>iss</td>
-        <td>api.iqs.io</td>
-        <td>[x]</td>
-        <td>The issuing server hostname</td>
-    </tr>
-    <tr>
-        <td>aud</td>
-        <td>iqs.io</td>
-        <td>[x]</td>
-        <td>The intended audience, in this case the iqs.io users. This could in future
-            be an app name for mobile etc
-        </td>
-    </tr>
-    <tr>
-        <td>sub</td>
-        <td>
-            <pre>8f51baf7-3835-44a8-9460-cb9ef41a5814</pre>
-        </td>
-        <td>[x]</td>
-        <td>The user's id</td>
-    </tr>
-    <tr>
-        <td>nbf</td>
-        <td>2015-05-07T07:05:34Z</td>
-        <td>[ ]</td>
-        <td>"Not Before" When the token can be used. Could be relevant for gift
-            certificate redemption?<span> ISO8601 Formatted</span></td>
-    </tr>
-    <tr>
-        <td>iat</td>
-        <td>2015-05-07T07:06:24Z</td>
-        <td>[x]</td>
-        <td>Issued at. When the token was issued.<span> ISO8601 Formatted</span></td>
-    </tr>
-    <tr>
-        <td>exp</td>
-        <td>2015-05-07T09:07:01Z</td>
-        <td>[x]</td>
-        <td>Expiry time of the claim. ISO8601 Formatted</td>
-    </tr>
-    <tr>
-        <td>jti</td>
-        <td>y2gwdiy5oq9nqaor</td>
-        <td>[x]</td>
-        <td>'JWT ID'. Randomly generated to make sure requested tokens have a unique
-            signature, even if generated in the same second.
-        </td>
-    </tr>
-    <tr>
-        <td>#user</td>
-        <td>
-<pre>
+
+| Claim | Required | Notes                                                                                                                     |   |   |
+|-------|----------|---------------------------------------------------------------------------------------------------------------------------|---|---|
+| iss   | [x]      | The issuing server hostname                                                                                               |   |   |
+| aud   | [x]      | The intended audience, in this case the iqs.io users. This could in future be an app name for mobile etc                  |   |   |
+| sub   | [x]      | The user's id                                                                                                             |   |   |
+| nbf   | [ ]      | "Not Before" When the token can be used. Could be relevant for gift certificate redemption? ISO8601 Formatted             |   |   |
+| iat   | [x]      | Issued at. When the token was issued.ISO8601 Formatted                                                                    |   |   |
+| exp   | [x]      |  Expiry time of the claim. ISO8601 Formatted                                                                              |   |   |
+| jti   | [x]      | 'JWT ID'. Randomly generated to make sure requested tokens have a unique signature, even if generated in the same second. |   |   |
+| #user | [x]      | Representation of the user object                                                                                         |   |   |
+
+#### Example JWT payload value
+```json
 {
-    "_self": "http://api.iqs.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814",
-    "userId": "8f51baf7-3835-44a8-9460-cb9ef41a5814",
-    "#userProfile": { 
-        "_self": "http://api.iqs.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814/user-profile",
-        "firstName": "Joe",
-        "lastName": "Bloggs"
+    "iss": "api.spira.io",
+    "aud": "spira.io",
+    "sub": "8f51baf7-3835-44a8-9460-cb9ef41a5814",
+    "nbf": "2015-05-07T07:05:34Z",
+    "iat": "2015-05-07T07:06:24Z",
+    "exp": "2015-05-07T09:07:01Z",
+    "jti": "y2gwdiy5oq9nqaor",
+    "#user": {
+        "_self": "http://api.iqs.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814",
+        "userId": "8f51baf7-3835-44a8-9460-cb9ef41a5814",
+        "#userProfile": {
+            "_self": "http://api.iqs.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814/user-profile",
+            "firstName": "Joe",
+            "lastName": "Bloggs"
+        }
     }
 }
-</pre>
-        </td>
-        <td>[x]</td>
-        <td>Representation of the user object</td>
-    </tr>
-    </tbody>
-</table>
+```
 
 Tokens are to be sent using the `Authorization: Bearer <token>` header. Note that there can be some issues passing this particular header especially with Apache, so sometimes it will end up in the application as HTTP_AUTHORIZATION env var rewritten by a rewrite rule. This might not be an issue with nginx.
 To get a token, the user will exchange their username/password encoded with base64 and passed in the `Authorization: Basic <token>` header. Or if using a separate auth provider like Facebook their access token can be exchanged using the `Authorization: Token <token>`.
