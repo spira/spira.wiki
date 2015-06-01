@@ -14,10 +14,10 @@ Pluralisation of the route name should only occur when the route represents a co
 All standard methods in the HTTP spec should be used. As outlined in the routes section methods are applied to an entity, or a collection of entities. When applied to an entity the entity id _must_ be supplied in the url. See below for more detailed explanation.
 
 #### `HEAD` Collection/Entity
-Headers should be exactly the same as a get request. Used for checking on content length or existence of an entity (200 vs 404)
+Headers should be exactly the same as a get request. Used for checking on content length or existence of an entity (`200` vs `404`)
 #### `GET` Collection
 The response shouldn't return any nested entities (See nested entities section below), unless specified in the request.
-Pagination should only be implemented if requested by the client, if the response would exceed a size threshold throw a 403 Forbidden error with a message to explain pagination should be used.
+Pagination should only be implemented if requested by the client, if the response would exceed a size threshold throw a `403 Forbidden` error with a message to explain pagination should be used.
 #### `GET` Entity
 Due to the frontend always needing some entities, some responses might always have a nested entity returned *only when returning an entity, never a collection*.
 #### `POST` Collection
@@ -51,17 +51,17 @@ Delete a single entity.
 | DELETE | Any           | DELETE /users                                    | 204 No Content             |                                                    |
 
 ## Status Codes
-[All of the status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) should be used where applicable. The angular app will intercept any 4xx or 5xx error as a critical error, displaying the error message to the user, with the intention that they can raise a ticket (Might add automatic JIRA/Zendesk issue creation to this page)
-Sometimes an exception is expected, for example when a HEAD request is issued for a user email address for checking if a user has already registered, 404 might be the expected condition. In this case the angular app will suppress the interceptor.
-401 Unauthorised requests should be sent when the auth token has failed for any reason. The client app will handle the reason appropriately based on the exception message/key and prompt the user to take appropriate action (log in again for example).
+[All of the status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) should be used where applicable. The angular app will intercept any `4xx` or `5xx` error as a critical error, displaying the error message to the user, with the intention that they can raise a ticket (Maybe add automatic JIRA/Zendesk issue creation to this page)
+Sometimes an exception is expected, for example when a HEAD request is issued for a user email address for checking if a user has already registered, `404 Not Found` might be the expected condition. In this case the angular app will suppress the interceptor.
+`401 Unauthorised` requests should be sent when the auth token has failed for any reason. The client app will handle the reason appropriately based on the exception message/key and prompt the user to take appropriate action (log in again for example).
 
 ## Headers
 Header should be used for any metadata that needs to be send with the request. Meta data should never be sent in the body of a request. There are [many established headers](http://en.wikipedia.org/wiki/List_of_HTTP_header_fields), so use them in preference before creating a custom header.
-Custom headers should not include the x- prefix. This convention [has been deprecated](http://tools.ietf.org/html/rfc6648).
+Custom headers should not include the `x-` prefix. This convention [has been deprecated](http://tools.ietf.org/html/rfc6648).
 
 ## JSON format
 ### Headers
-All API responses that return content (ie not 204 No Content) should return well formatted JSON response strings, with the header `Content-Type: application/json` included. The request should not indicate that it expects a json response by appending `.json` to the request, rather, it must request the content type with the `Accept: application/json` header. In production mode, unnecessary whitespace must not be included (Pretty Print), but in staging and development this is acceptable if it assists with debugging.
+All API responses that return content (ie not `204 No Content`) should return well formatted JSON response strings, with the header `Content-Type: application/json` included. The request should not indicate that it expects a json response by appending `.json` to the request, rather, it must request the content type with the `Accept: application/json` header. In production mode, unnecessary whitespace must not be included (Pretty Print), but in staging and development this is acceptable if it assists with debugging.
 ### Keys
 All keys in the JSON payload must be camelCased. The `_self` key must be included in every entity to indicate the uri that that entity can be reached at. This link must be absolute.
 See entity nesting structure below for details on key naming for nested entities.
@@ -75,11 +75,11 @@ This should be requested with an `Include-Nested` header field, in dot notation,
 > Requesting a recipe with methodGroups, methods and ingredients and tags
 > GET /recipes/{recipeId}
 Include-Nested: author.userProfile, methodSteps
-The header value will match up with the naming of the relationships for the entity. If the relationship does not exist, a 400 error should be thrown.
+The header value will match up with the naming of the relationships for the entity. If the relationship does not exist, a `400 Bad Request` error should be thrown.
 For creation/updating of entities, the actual entity endpoint should always be used. If a supplied entity contains nested keys, they will be ignored.
 
 ### Response
-All nested entities should be placed inside the parent entity, with the key being prefixed by a hash (#). This ensures there is no possible namespace collision between entity property name and entity relationship. If the relationship is belongsTo, the foreign key should be included alongside the nested entity key. See example below (response to above request example)
+All nested entities should be placed inside the parent entity, with the key being prefixed by a hash (`#`). This ensures there is no possible namespace collision between entity property name and entity relationship. If the relationship is belongsTo, the foreign key should be included alongside the nested entity key. See example below (response to above request example)
 
 #### Nested entity example JSON structure
 ```json
