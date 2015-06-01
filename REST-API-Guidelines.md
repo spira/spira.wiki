@@ -227,14 +227,14 @@ The following claims will be implemented
 
 | Claim | Required | Notes                                                                                                                     |
 |-------|----------|---------------------------------------------------------------------------------------------------------------------------|
-| iss   | [x]      | The issuing server hostname                                                                                               |
-| aud   | [x]      | The intended audience, in this case the iqs.io users. This could in future be an app name for mobile etc                  |
-| sub   | [x]      | The user's id                                                                                                             |
-| nbf   | [ ]      | "Not Before" When the token can be used. Could be relevant for gift certificate redemption? ISO8601 Formatted             |
-| iat   | [x]      | Issued at. When the token was issued.ISO8601 Formatted                                                                    |
-| exp   | [x]      |  Expiry time of the claim. ISO8601 Formatted                                                                              |
-| jti   | [x]      | 'JWT ID'. Randomly generated to make sure requested tokens have a unique signature, even if generated in the same second. |
-| #user | [x]      | Representation of the user object                                                                                   |
+| iss   | - [x]      | The issuing server hostname                                                                                               |
+| aud   | - [x]      | The intended audience, in this case the iqs.io users. This could in future be an app name for mobile etc                  |
+| sub   | - [x]      | The user's id                                                                                                             |
+| nbf   | - [ ]      | "Not Before" When the token can be used. Could be relevant for gift certificate redemption? ISO8601 Formatted             |
+| iat   | - [x]      | Issued at. When the token was issued.ISO8601 Formatted                                                                    |
+| exp   | - [x]      |  Expiry time of the claim. ISO8601 Formatted                                                                              |
+| jti   | - [x]      | 'JWT ID'. Randomly generated to make sure requested tokens have a unique signature, even if generated in the same second. |
+| #user | - [x]      | Representation of the user object                                                                                   |
 
 #### Example JWT payload value
 ```json
