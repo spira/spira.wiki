@@ -11,120 +11,44 @@ Pluralisation of the route name should only occur when the route represents a co
 * Sometimes it is useful to implement a child route that matches a specific column eg `/users/{userId}/credentials/password` .  This is useful for applying specific permissions to columns. Individual sub-entities should be treated as a partial entity (with the same nested structure as the full entity, just missing values)
 
 ## Methods
-<table>
-    <tbody>
-    <tr>
-        <th>Method</th>
-        <th>Endpoint Type</th>
-        <th>Example</th>
-        <th>Response Code</th>
-        <th>Response Content</th>
-        <th>Notes</th>
-    </tr>
-    <tr>
-        <td>HEAD</td>
-        <td>Any</td>
-        <td>HEAD /users</td>
-        <td>*</td>
-        <td>N/A</td>
-        <td>Headers should be exactly the same as a get request. Used for checking on
-            content length or existence of an entity (200 vs 404)
-        </td>
-    </tr>
-    <tr>
-        <td rowspan="2">GET</td>
-        <td>Collection</td>
-        <td>GET /users</td>
-        <td><p>200 Ok or 304 Not Modified</p></td>
-        <td><span>The collection of users as json array</span></td>
-        <td><p>The response shouldn't return any nested entities (See nested entities
-            section below), unless specified in the request.</p>
+All standard methods in the HTTP spec should be used. As outlined in the routes section methods are applied to an entity, or a collection of entities. When applied to an entity the entity id _must_ be supplied in the url. See below for more detailed explanation.
 
-            <p>Pagination should only be implemented if requested by the client, if the response would exceed a size
-                threshold throw a 403 Forbidden error with a message to explain pagination should be used.</p></td>
-    </tr>
-    <tr>
-        <td>Entity</td>
-        <td>GET /users/61b6d05d-68a6-4944-9ba5-a63f5bc58962</td>
-        <td><p><span>200 Ok or 304 Not Modified</span></p></td>
-        <td><span>The user entity as a json object</span></td>
-        <td>Due to the frontend always needing some entities nested relationships some
-            responses might always have a nested entity returned.
-        </td>
-    </tr>
-    <tr>
-        <td>POST</td>
-        <td>Collection</td>
-        <td><span>POST /users</span></td>
-        <td><p>201 Created</p></td>
-        <td><span>The created entity link(s) (only) in the response.</span></td>
-        <td>POST should only be used when creating one or more entities where the
-            unique identifier is not known. Generally POST should not be used, as the angular app prefers to generate
-            its own uuids
-        </td>
-    </tr>
-    <tr>
-        <td rowspan="2">PUT</td>
-        <td>Collection</td>
-        <td>PUT /users</td>
-        <td>201 Created</td>
-        <td>Array of entity links created/replaced</td>
-        <td><p>Used to bulk add or replace entities.</p>
+#### `HEAD` Collection/Entity
+Headers should be exactly the same as a get request. Used for checking on content length or existence of an entity (200 vs 404)
+#### `GET` Collection
+The response shouldn't return any nested entities (See nested entities section below), unless specified in the request.
+Pagination should only be implemented if requested by the client, if the response would exceed a size threshold throw a 403 Forbidden error with a message to explain pagination should be used.
+#### `GET` Entity
+Due to the frontend always needing some entities, some responses might always have a nested entity returned *only when returning an entity, never a collection*.
+#### `POST` Collection
+POST should only be used when creating one or more entities where the unique identifier is not known. Generally POST should not be used, as the angular app prefers to generate its own uuids
+#### `PUT` Collection
+Used to bulk add or replace entities.
+Generally this should be avoided as if one or more items fail, the system might be in an undefined state. Implementation wise inserts/updated should be wrapped in a transaction, with the transaction rolled back if any fail.
+#### `PUT` Entity
+Should be used in favour of POST to create entities. If the entity already exists, it's values should be replaced completely, including nullifying any columns that weren't passed in the request (See PATCH for partial updating).
+#### `PATCH` Collection
+Update specified columns in bulk for a set of entities. As above for PUT, if any fail the transaction must be rolled back
+#### `PATCH` Entity
+Update specified columns for an entity
+#### `DELETE` Collection
+Used for deleting every item in the collection. If an array of entity ids is passed, only those entities should be deleted. Database operations should be contained in a transaction in case any fail.
+#### `DELETE` Entity
+Delete a single entity.
 
-            <p>Generally this should be avoided as if one or more items fail, the system might be in an undefined state.
-                Implementation wise inserts/updated should be wrapped in a transaction, with the transaction rolled back
-                if any fail.</p></td>
-    </tr>
-    <tr>
-        <td>Entity</td>
-        <td>PUT <span> /users/</span><span>61b6d05d-68a6-4944-9ba5-a63f5bc58962</span>
-        </td>
-        <td>201 Created</td>
-        <td>Link param of entity created</td>
-        <td>Should be used in favour of POST to create entities. If the entity already
-            exists, it's values should be replaced completely, including nullifying any columns that weren't passed in
-            the request (See PATCH for partial updating).
-        </td>
-    </tr>
-    <tr>
-        <td rowspan="2">PATCH</td>
-        <td>Collection</td>
-        <td><span>PATCH /users</span></td>
-        <td>204 No Content</td>
-        <td>N/A</td>
-        <td>Update specified columns in bulk for a set of entities. As above for put,
-            if any fail the transaction must be rolled back
-        </td>
-    </tr>
-    <tr>
-        <td>Entity</td>
-        <td>PATCH <span>/users/</span><span>61b6d05d-68a6-4944-9ba5-a63f5bc58962</span>
-        </td>
-        <td>204 No Content</td>
-        <td>N/A</td>
-        <td>Update specified columns for an entity</td>
-    </tr>
-    <tr>
-        <td rowspan="2">DELETE</td>
-        <td>Collection</td>
-        <td>DELETE /users</td>
-        <td>204 No Content</td>
-        <td>N/A</td>
-        <td>Used for deleting every item in the collection. If an array of entity ids
-            is passed, only those entities should be deleted. Database operations should be contained in a transaction
-            in case any fail.
-        </td>
-    </tr>
-    <tr>
-        <td>Entity</td>
-        <td>DELETE
-            <span>/users/</span><span>61b6d05d-68a6-4944-9ba5-a63f5bc58962</span></td>
-        <td>204 No Content</td>
-        <td>N/A</td>
-        <td>Delete a single entity.</td>
-    </tr>
-    </tbody>
-</table>
+
+### Method examples
+| Method | Endpoint Type | Example                                          | Response Code              | Response Content                                   |
+|--------|---------------|--------------------------------------------------|----------------------------|----------------------------------------------------|
+| HEAD   | Any           | HEAD /users                                      | *                          | N/A                                                |
+| GET    | Collection    | GET /users                                       | 200 Ok or 304 Not Modified | The collection of users as json array              |
+|        | Entity        | GET /users/61b6d05d-68a6-4944-9ba5-a63f5bc58962  | 200 Ok or 304 Not Modified | The user entity as a json object                   |
+| POST   | Collection    | POST /users                                      | 201 Created                | The created entity link(s) (only) in the response. |
+| PUT    | Collection    | PUT /users                                       | 201 Created                | Array of entity links created/replaced             |
+|        | Entity        | PUT /users/61b6d05d-68a6-4944-9ba5-a63f5bc58962  | 201 Created                | Link param of entity created                       |
+| PATCH  | Collection    | PATCH /users                                     | 204 No Content             | N/A                                                |
+|        | Entity        | PATCH/users/61b6d05d-68a6-4944-9ba5-a63f5bc58962 | 204 No Content             | N/A                                                |
+| DELETE | Any           | DELETE /users                                    | 204 No Content             |                                                    |
 
 ## Status Codes
 [All of the status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) should be used where applicable. The angular app will intercept any 4xx or 5xx error as a critical error, displaying the error message to the user, with the intention that they can raise a ticket (Might add automatic JIRA/Zendesk issue creation to this page)
