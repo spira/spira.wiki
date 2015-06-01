@@ -225,16 +225,16 @@ The following typecasting should be applied to all values
 Authentication for private routes on the API use a JSON Web Token (JWT). See [Atlassian's documentation](https://developer.atlassian.com/static/connect/docs/latest/concepts/understanding-jwt.html) for a good explanation of how JWT is implemented. The only difference in implementation is that we will use the RS256 algorithm, as it gives the consumer more flexibility to authenticate the key with symmetric keys (this is more relevant to a mobile app, but implementation difference is trivial, so it might as well be done).
 The following claims will be implemented
 
-| Claim | Required | Notes                                                                                                                     |   |   |
-|-------|----------|---------------------------------------------------------------------------------------------------------------------------|---|---|
-| iss   | [x]      | The issuing server hostname                                                                                               |   |   |
-| aud   | [x]      | The intended audience, in this case the iqs.io users. This could in future be an app name for mobile etc                  |   |   |
-| sub   | [x]      | The user's id                                                                                                             |   |   |
-| nbf   | [ ]      | "Not Before" When the token can be used. Could be relevant for gift certificate redemption? ISO8601 Formatted             |   |   |
-| iat   | [x]      | Issued at. When the token was issued.ISO8601 Formatted                                                                    |   |   |
-| exp   | [x]      |  Expiry time of the claim. ISO8601 Formatted                                                                              |   |   |
-| jti   | [x]      | 'JWT ID'. Randomly generated to make sure requested tokens have a unique signature, even if generated in the same second. |   |   |
-| #user | [x]      | Representation of the user object                                                                                         |   |   |
+| Claim | Required | Notes                                                                                                                     |
+|-------|----------|---------------------------------------------------------------------------------------------------------------------------|
+| iss   | [x]      | The issuing server hostname                                                                                               |
+| aud   | [x]      | The intended audience, in this case the iqs.io users. This could in future be an app name for mobile etc                  |
+| sub   | [x]      | The user's id                                                                                                             |
+| nbf   | [ ]      | "Not Before" When the token can be used. Could be relevant for gift certificate redemption? ISO8601 Formatted             |
+| iat   | [x]      | Issued at. When the token was issued.ISO8601 Formatted                                                                    |
+| exp   | [x]      |  Expiry time of the claim. ISO8601 Formatted                                                                              |
+| jti   | [x]      | 'JWT ID'. Randomly generated to make sure requested tokens have a unique signature, even if generated in the same second. |
+| #user | [x]      | Representation of the user object                                                                                   |
 
 #### Example JWT payload value
 ```json
