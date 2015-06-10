@@ -74,6 +74,7 @@ When the error is with the entity values or keys, the following structure must b
 ## Validation of multiple entities
 When multiple entities are sent eg in a `PUT` or `POST` request, the validation should be as above, however encapsulated in an array, so indicate which entity failed and where it was relative to the passing ones. The ones that pass should be indicated with a `null` value to preserve offset.
 
+Note that when multiple entities are created, they are completed in a transaction and if any one fails the transaction is rolled back. This allows the front end to correct the errors and retry the full request.
 
 > Example:
 > ```json
