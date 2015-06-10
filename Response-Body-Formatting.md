@@ -1,3 +1,11 @@
+## JSON format
+### Headers
+All API responses that return content (ie not `204 No Content`) should return well formatted JSON response strings, with the header `Content-Type: application/json` included. The request should not indicate that it expects a json response by appending `.json` to the request, rather, it must request the content type with the `Accept: application/json` header. In production mode, unnecessary whitespace must not be included (Pretty Print), but in staging and development this is acceptable if it assists with debugging.
+
+### Keys
+All keys in the JSON payload must be camelCased. The `_self` key must be included in every entity to indicate the uri that that entity can be reached at. This link must be absolute.
+See entity nesting structure below for details on key naming for nested entities.
+
 ## Entity nesting
 ### Request
 To reduce number of api calls which improved both front and backend performance, it is sometimes desirable to get an entity with it's child or related entities nested in the response.
