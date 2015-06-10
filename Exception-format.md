@@ -70,3 +70,48 @@ When the error is with the entity values or keys, the following structure must b
 > ```
 
 > In the above example, the `entityId` key was sent but not valid and `email` key was not sent.
+
+## Validation of multiple entities
+When multiple entities are sent eg in a `PUT` or `POST` request, the validation should be as above, however encapsulated in an array, so indicate which entity failed and where it was relative to the passing ones. The ones that pass should be indicated with a `null` value to preserve offset.
+
+
+> Example:
+> ```json
+> [
+>     null,
+>     null,
+>     {
+>         "message": "There was an issue with the validation of provided entity",
+>         "invalid": {
+>             "entityId": [
+>                 {
+>                     "type": "uuid",
+>                     "message": "Must be a valid uuid"
+>                 }
+>             ],
+>             "email": [
+>                 {
+>                     "type": "missing",
+>                     "message": "Value for key email must be set"
+>                 },
+>                 {
+>                     "type": "email",
+>                     "message": "Must be a valid email address"
+>                 }
+>             ]
+>         },
+>         "debug": {
+>             "exception": "ValidationException",
+>             "message": "Error with the validation of provided entity",
+>             "code": 0,
+>             "file": "/data/api/app/Http/Controllers/TestController.php",
+>             "line": 57,
+>             "trace": [
+>                 "[...omitted...]"
+>             ]
+>         }
+>     },
+>     null
+> ]
+> ```
+> In the above example, four entities were sent, entity 0, 1 and 3 were valid and entity 2 was invalid.
