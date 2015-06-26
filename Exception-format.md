@@ -80,7 +80,7 @@ Note that when multiple entities are created, they are completed in a transactio
 > ```json
 > {
 >     "message": "There was an issue with the validation of provided entity",
->     "errors": [
+>     "invalid": [
 >         null,
 >         null,
 >         {
@@ -116,4 +116,3 @@ Note that when multiple entities are created, they are completed in a transactio
 > }
 > ```
 > In the above example, four entities were sent, entity 0, 1 and 3 were valid and entity 2 was invalid.
-
