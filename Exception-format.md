@@ -79,7 +79,7 @@ Note that when multiple entities are created, they are completed in a transactio
 > Example:
 > ```json
 > {
->     "message": "There was an issue with the validation of provided entity",
+>     "message": "There was an issue with the validation of provided entities",
 >     "invalid": [
 >         null,
 >         null,
