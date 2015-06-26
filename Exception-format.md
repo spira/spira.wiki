@@ -78,12 +78,12 @@ Note that when multiple entities are created, they are completed in a transactio
 
 > Example:
 > ```json
-> [
->     null,
->     null,
->     {
->         "message": "There was an issue with the validation of provided entity",
->         "invalid": {
+> {
+>     "message": "There was an issue with the validation of provided entity",
+>     "errors": [
+>         null,
+>         null,
+>         {
 >             "entityId": [
 >                 {
 >                     "type": "uuid",
@@ -101,18 +101,19 @@ Note that when multiple entities are created, they are completed in a transactio
 >                 }
 >             ]
 >         },
->         "debug": {
->             "exception": "ValidationException",
->             "message": "Error with the validation of provided entity",
->             "code": 0,
->             "file": "/data/api/app/Http/Controllers/TestController.php",
->             "line": 57,
->             "trace": [
->                 "[...omitted...]"
->             ]
->         }
->     },
->     null
-> ]
+>         null
+>     ],
+>     "debug": {
+>         "exception": "ValidationException",
+>         "message": "Error with the validation of provided entity",
+>         "code": 0,
+>         "file": "/data/api/app/Http/Controllers/TestController.php",
+>         "line": 57,
+>         "trace": [
+>             "[...omitted...]"
+>         ]
+>     }
+> }
 > ```
 > In the above example, four entities were sent, entity 0, 1 and 3 were valid and entity 2 was invalid.
+
