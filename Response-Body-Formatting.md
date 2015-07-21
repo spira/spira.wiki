@@ -19,7 +19,7 @@ The header value will match up with the naming of the relationships for the enti
 For creation/updating of entities, the actual entity endpoint should always be used. If a supplied entity contains nested keys, they will be ignored.
 
 ### Response
-All nested entities should be placed inside the parent entity, with the key being prefixed by a hash (`#`). This ensures there is no possible namespace collision between entity property name and entity relationship. If the relationship is belongsTo, the foreign key should be included alongside the nested entity key. See example below (response to above request example)
+All nested entities should be placed inside the parent entity, with the key being prefixed by a hash (`_`). This ensures there is no possible namespace collision between entity property name and entity relationship. If the relationship is belongsTo, the foreign key should be included alongside the nested entity key. See example below (response to above request example)
 
 #### Nested entity example JSON structure
 ```json
@@ -28,16 +28,16 @@ All nested entities should be placed inside the parent entity, with the key bein
     "recipeId": "e520f441-b436-4227-893c-4e30e075ecb5",
     "title": "Joe's tasty guacamole",
     "authorId": "8f51baf7-3835-44a8-9460-cb9ef41a5814",
-    "#author": {
+    "_author": {
         "_self": "http://api.spira.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814",
         "userId": "8f51baf7-3835-44a8-9460-cb9ef41a5814",
-        "#userProfile": {
+        "_userProfile": {
             "_self": "http://api.spira.io/users/8f51baf7-3835-44a8-9460-cb9ef41a5814/user-profile",
             "firstName": "Joe",
             "lastName": "Bloggs"
         }
     },
-    "#methodSteps": [
+    "_methodSteps": [
         {
             "_self": "http://api.spira.io/method-steps/52d87406-402c-42de-89cf-5b63c56e2d02",
             "methodStepId": "52d87406-402c-42de-89cf-5b63c56e2d02"
